@@ -1,0 +1,29 @@
+# Vivado project and generated files
+*.xpr
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+.Xil/
+xsim.dir/
+*.jou
+*.log
+*.pb
+*.wdb
+*.dcp
+*.bit
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Datasets (download separately, see README)
+*.zip
+*.psq
+
+# OS
+.DS_Store
+Thumbs.db

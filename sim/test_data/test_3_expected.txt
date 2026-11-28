@@ -1,0 +1,11 @@
+# test case 3: block_open_four
+# expected best_idx (0..224)
+110
+# = row 7, col 5
+#
+# top-5 (idx, row, col, score):
+#   110  ( 7,  5)  score=  48
+#   115  ( 7, 10)  score=  48
+#   127  ( 8,  7)  score=  36
+#    95  ( 6,  5)  score=  36
+#   128  ( 8,  8)  score=  35

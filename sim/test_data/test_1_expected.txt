@@ -1,0 +1,11 @@
+# test case 1: empty_black
+# expected best_idx (0..224)
+180
+# = row 12, col 0
+#
+# top-5 (idx, row, col, score):
+#   180  (12,  0)  score=  23
+#   112  ( 7,  7)  score=  18
+#    67  ( 4,  7)  score=  18
+#    66  ( 4,  6)  score=  18
+#    65  ( 4,  5)  score=  18

@@ -1,0 +1,11 @@
+# test case 2: middle_white
+# expected best_idx (0..224)
+142
+# = row 9, col 7
+#
+# top-5 (idx, row, col, score):
+#   142  ( 9,  7)  score=  44
+#    97  ( 6,  7)  score=  42
+#   157  (10,  7)  score=  41
+#   143  ( 9,  8)  score=  39
+#    98  ( 6,  8)  score=  35
