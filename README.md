@@ -78,6 +78,10 @@ Final project for the Digital System Design course at SUSTech (Spring 2026, team
 - **Ping-pong buffers**: two physical buffers, BRAM_A and BRAM_B, alternate between read and write from layer to layer; the policy output goes to a separate BRAM_O (225 × INT8). Only one sub-module runs at a time.
 - **ConvLayer**: one parameterized design instantiated 4 times, each instance with its own weight ROM, bias ROM, `MacUnit` and `Requant`. The loop computes all 16 kernels at one position first (they read the same inputs) before moving to the next position, with one MAC per cycle in the inner loop. BRAM and ROM reads take 1 cycle, so the padding and MAC-enable signals are delayed by 1 cycle to stay aligned.
 
+![Conv1 and Conv2 dataflow](docs/images/conv_layer_dataflow.png)
+
+- **Shared inputs and parallelism**: at each position, all 16 kernels read the same input window, so the inputs only need to be fetched once. The current design computes the 16 kernels one after another on a single `MacUnit`. A planned optimization is to instantiate 16 `MacUnit` entities and broadcast the inputs to them, so all 16 output channels are computed in parallel. The 16 accumulator results are latched into 16 registers and fed into a single `Requant` one per cycle, then written back to BRAM in order. `Requant` is a two-stage pipeline that accepts a new value every cycle, so all 16 results are written back in about 18 cycles (16 values plus 2 cycles of pipeline latency). This works because each position takes at least 27 cycles to compute (conv1) and 144 cycles in conv2 and conv3, all longer than the ~18 cycles of write-back, so the write-back overlaps with the next position and does not slow things down; the BRAM layout and the number of `Requant` units stay the same.
+
 ## Timing Closure
 
 ![Timing closure](docs/images/timing_closure.png)
