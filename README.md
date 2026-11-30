@@ -4,12 +4,28 @@
 
 A human-vs-AI Gomoku game on a Nexys A7-100T FPGA. The AI is a 4-layer INT8 convolutional neural network. The board is shown over VGA and played with the on-board buttons or a PS/2 keyboard.
 
-Final project for the Digital System Design course at SUSTech (Spring 2026, team of 4).
+Final project for the Digital System Design course at SUSTech .
 
 <p align="center">
   <img src="docs/images/onboard_start_screen.png" width="48%">
   <img src="docs/images/onboard_aiwin_screen.png" width="48%">
 </p>
+
+## Modules and Contributions
+
+Team project with 4 members. As team leader, I ([Weiyao Hu](https://github.com/WeiyaoHu)) was mainly responsible for the CNN inference engine, system integration and timing closure.
+
+| Module | Role | Source |
+|---|---|---|
+| `GomokuTop` | Top level: clock divide-by-2 + BUFG, input routing, LEDs, wiring | Written by me |
+| `NnTop` and sub-modules (`BoardEncoder`, `ConvLayer`, `MacUnit`, `Requant`, `WeightsRom`, `ArgMax225`) | CNN inference engine | Written by me |
+| `Gomoku.xdc` | Pin constraints | Written by me |
+| `GameFsm` | Game FSM; added the AI handshake (START → WAIT → VALIDATE → SCAN) and the illegal-move fallback | Modified from a teammate's version |
+| `WinChecker` | Five-in-a-row check; rewritten for timing closure | Modified from a teammate's version |
+| `BoardState` | 15×15 board state | Teammate |
+| `Debouncer` ×5, `Ps2Keyboard`, `VgaController`, `BoardRenderer` | Button debounce, PS/2 keyboard, VGA 640×480 display | Peripheral modules |
+
+I also did the model training, INT8 quantization, golden model and bit-exact verification.
 
 ## Key Results
 
@@ -89,22 +105,6 @@ Final project for the Digital System Design course at SUSTech (Spring 2026, team
 1. **First implementation at 100 MHz**: WNS = −12.6 ns, worst path in WinChecker.
 2. **WinChecker rewritten**: only the newly placed stone is checked, with each direction cut from 14 steps to 4; the four directions changed from a serial if-chain to parallel checks combined by an OR; and the output registered, splitting the long path into two cycles. WNS improved to −4.9 ns, and the worst path moved to the NN address calculation.
 3. **System clock lowered to 50 MHz**: 100 MHz divided by 2 through a BUFG gives a single clock domain, and timing is met. This avoids touching the CNN datapath that had already been verified bit-exact; inference goes from ~12 ms to ~25 ms, which is not noticeable during play.
-
-## Modules and Contributions
-
-Team project with 4 members. As team leader, I ([Weiyao Hu](https://github.com/WeiyaoHu)) was mainly responsible for the CNN inference engine, system integration and timing closure.
-
-| Module | Role | Source |
-|---|---|---|
-| `GomokuTop` | Top level: clock divide-by-2 + BUFG, input routing, LEDs, wiring | Written by me |
-| `NnTop` and sub-modules (`BoardEncoder`, `ConvLayer`, `MacUnit`, `Requant`, `WeightsRom`, `ArgMax225`) | CNN inference engine | Written by me |
-| `Gomoku.xdc` | Pin constraints | Written by me |
-| `GameFsm` | Game FSM; added the AI handshake (START → WAIT → VALIDATE → SCAN) and the illegal-move fallback | Modified from a teammate's version |
-| `WinChecker` | Five-in-a-row check; rewritten for timing closure | Modified from a teammate's version |
-| `BoardState` | 15×15 board state | Teammate |
-| `Debouncer` ×5, `Ps2Keyboard`, `VgaController`, `BoardRenderer` | Button debounce, PS/2 keyboard, VGA 640×480 display | Peripheral modules |
-
-I also did the model training, INT8 quantization, golden model and bit-exact verification.
 
 ## Repository Layout
 

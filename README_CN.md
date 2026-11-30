@@ -4,12 +4,28 @@
 
 在 Nexys A7-100T FPGA 上实现的人机对战五子棋。AI 是一个 4 层 INT8 卷积神经网络。棋盘通过 VGA 显示，用板载按键或 PS/2 键盘操作。
 
-这是南方科技大学《数字系统设计》课程的期末项目（2026 年春，4 人小组）。
+这是南方科技大学《数字系统设计》课程的期末项目。
 
 <p align="center">
   <img src="docs/images/onboard_start_screen.png" width="48%">
   <img src="docs/images/onboard_aiwin_screen.png" width="48%">
 </p>
+
+## 模块与分工
+
+4 人小组项目，我（[胡炜尧](https://github.com/WeiyaoHu)）担任组长，主要负责 CNN 推理引擎、系统集成和时序收敛。
+
+| 模块 | 作用 | 来源 |
+|---|---|---|
+| `GomokuTop` | 顶层：时钟二分频 + BUFG、输入路由、LED、模块连线 | 我编写 |
+| `NnTop` 及子模块（`BoardEncoder`、`ConvLayer`、`MacUnit`、`Requant`、`WeightsRom`、`ArgMax225`） | CNN 推理引擎 | 我编写 |
+| `Gomoku.xdc` | 引脚约束 | 我编写 |
+| `GameFsm` | 游戏状态机；加入 AI 握手（START → WAIT → VALIDATE → SCAN）和非法落子兜底 | 在队友版本上修改 |
+| `WinChecker` | 五连判断；为时序收敛改写 | 在队友版本上修改 |
+| `BoardState` | 15×15 棋盘状态 | 队友 |
+| `Debouncer` ×5、`Ps2Keyboard`、`VgaController`、`BoardRenderer` | 按键消抖、PS/2 键盘、VGA 640×480 显示 | 外设模块 |
+
+模型训练、INT8 量化、golden model 和 bit-exact 验证也由我完成。
 
 ## 主要结果
 
@@ -89,22 +105,6 @@
 1. **100 MHz 首次实现**：WNS = −12.6 ns，最差路径在 WinChecker。
 2. **改写 WinChecker**：只检查刚落下的子，每个方向从 14 步缩到 4 步；四个方向由串行 if 链改成并行计算再 OR；输出加寄存器，把长路径拆成两拍。WNS 提升到 −4.9 ns，最差路径转移到 NN 的地址计算。
 3. **系统时钟降到 50 MHz**：100 MHz 二分频后经 BUFG 得到单一时钟域，时序收敛。这样不用改已经 bit-exact 验证过的 CNN 数据通路，推理时间从约 12 ms 变成约 25 ms，下棋时感觉不到。
-
-## 模块与分工
-
-4 人小组项目，我（[胡炜尧](https://github.com/WeiyaoHu)）担任组长，主要负责 CNN 推理引擎、系统集成和时序收敛。
-
-| 模块 | 作用 | 来源 |
-|---|---|---|
-| `GomokuTop` | 顶层：时钟二分频 + BUFG、输入路由、LED、模块连线 | 我编写 |
-| `NnTop` 及子模块（`BoardEncoder`、`ConvLayer`、`MacUnit`、`Requant`、`WeightsRom`、`ArgMax225`） | CNN 推理引擎 | 我编写 |
-| `Gomoku.xdc` | 引脚约束 | 我编写 |
-| `GameFsm` | 游戏状态机；加入 AI 握手（START → WAIT → VALIDATE → SCAN）和非法落子兜底 | 在队友版本上修改 |
-| `WinChecker` | 五连判断；为时序收敛改写 | 在队友版本上修改 |
-| `BoardState` | 15×15 棋盘状态 | 队友 |
-| `Debouncer` ×5、`Ps2Keyboard`、`VgaController`、`BoardRenderer` | 按键消抖、PS/2 键盘、VGA 640×480 显示 | 外设模块 |
-
-模型训练、INT8 量化、golden model 和 bit-exact 验证也由我完成。
 
 ## 目录结构
 
