@@ -6,6 +6,8 @@
 
 这是南方科技大学《数字系统设计》课程的期末项目。
 
+本文档中的图示用于说明设计思路，技术细节均已对照代码核对。如有疏漏，欢迎通过 issue 指出。
+
 <p align="center">
   <img src="docs/images/onboard_start_screen.png" width="48%">
   <img src="docs/images/onboard_aiwin_screen.png" width="48%">

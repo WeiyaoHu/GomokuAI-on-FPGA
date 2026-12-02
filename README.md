@@ -4,7 +4,9 @@
 
 A human-vs-AI Gomoku game on a Nexys A7-100T FPGA. The AI is a 4-layer INT8 convolutional neural network. The board is shown over VGA and played with the on-board buttons or a PS/2 keyboard.
 
-Final project for the Digital System Design course at SUSTech .
+Final project for the Digital System Design course at SUSTech.
+
+The diagrams in this README were made to explain the design. I have checked their technical details against the code, but if you spot any mistakes, please let me know by opening an issue.
 
 <p align="center">
   <img src="docs/images/onboard_start_screen.png" width="48%">
