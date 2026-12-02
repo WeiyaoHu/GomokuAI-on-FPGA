@@ -140,3 +140,8 @@ docs/images/    上板照片、示意图、仿真波形、Vivado 报告截图
 
 LED：2 对局结束 · 3 黑胜 · 4 白胜 · 5 平局 · 6 AI 思考中 · 7 非法落子 · 15 人机模式
 
+## 参考
+
+1. Gomocup 五子棋 AI 锦标赛：<https://gomocup.org/>。训练数据为其 2024 年 Freestyle 15×15 棋谱。
+2. B. Jacob et al., "Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference," *CVPR*, 2018。INT8 重量化中的定点乘数方法采用该方案。
+3. D. Silver et al., "Mastering the game of Go with deep neural networks and tree search," *Nature*, 529, 484–489, 2016。用人类棋谱训练下一手预测的 policy 网络，思路与其一致。

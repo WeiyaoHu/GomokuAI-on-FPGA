@@ -138,3 +138,9 @@ docs/images/    board photos, diagrams, simulation waveforms, Vivado report scre
 | Enter | End the current game and return to the start screen |
 
 LEDs: 2 game over · 3 black wins · 4 white wins · 5 draw · 6 AI thinking · 7 invalid move · 15 AI mode
+
+## References
+
+1. Gomocup, the Gomoku AI tournament: <https://gomocup.org/>. The training data are the 2024 Freestyle 15×15 game records.
+2. B. Jacob et al., "Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference," *CVPR*, 2018. The INT8 requantization with a fixed-point multiplier follows this scheme.
+3. D. Silver et al., "Mastering the game of Go with deep neural networks and tree search," *Nature*, 529, 484–489, 2016. Learning a move-prediction policy network from human games follows the same idea.
