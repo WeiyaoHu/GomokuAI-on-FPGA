@@ -5,7 +5,7 @@
 --   load='1'   -> acc <= signed(acc_init)         (e.g. preload with bias)
 --   clr ='1'   -> acc <= 0
 --   en  ='1'   -> acc <= acc + signed(a_in) * signed(b_in)
--- Maps to a single DSP48 slice on Artix-7.
+-- Vivado implements this multiply in LUTs (no DSP48 inferred).
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
