@@ -43,6 +43,23 @@
 | 时序 | 单一 50 MHz 时钟域，时序收敛（WNS +0.026 ns） |
 | 功耗 | 片上 0.153 W（Vivado 估计，其中动态 0.055 W） |
 
+### Vivado 报告（实现后）
+
+![按层次的资源占用](docs/images/hw_util_hierarchy.png)
+
+![时序总结](docs/images/hw_timing_summary.png)
+
+<p align="center">
+  <img src="docs/images/hw_power_summary.png" width="58%">
+  <img src="docs/images/hw_device_floorplan.png" width="38%">
+</p>
+
+### 仿真波形（tb_NnTop）
+
+![1 组测试用例](docs/images/sim_case1_wave.png)
+
+![3 组测试用例](docs/images/sim_cases3_wave.png)
+
 ## 项目流程
 
 ![项目流程](docs/images/project_flow.png)

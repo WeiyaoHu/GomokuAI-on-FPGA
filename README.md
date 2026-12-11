@@ -43,6 +43,23 @@ I also did the model training, INT8 quantization, golden model and bit-exact ver
 | Timing | Single 50 MHz clock domain, timing met (WNS +0.026 ns) |
 | Power | 0.153 W on-chip (Vivado estimate, 0.055 W dynamic) |
 
+### Vivado Reports (post-implementation)
+
+![Utilization by hierarchy](docs/images/hw_util_hierarchy.png)
+
+![Timing summary](docs/images/hw_timing_summary.png)
+
+<p align="center">
+  <img src="docs/images/hw_power_summary.png" width="58%">
+  <img src="docs/images/hw_device_floorplan.png" width="38%">
+</p>
+
+### Simulation Waveforms (tb_NnTop)
+
+![1 test case](docs/images/sim_case1_wave.png)
+
+![3 test cases](docs/images/sim_cases3_wave.png)
+
 ## Project Flow
 
 ![Project flow](docs/images/project_flow.png)
