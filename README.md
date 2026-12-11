@@ -6,7 +6,7 @@ A human-vs-AI Gomoku game on a Nexys A7-100T FPGA. The AI is a 4-layer INT8 conv
 
 Final project for the Digital System Design course at SUSTech. I cleaned up and organized the code and uploaded it to GitHub in November 2026.
 
-I made the diagrams in this README to explain how the design works, and I have already checked their technical details against the code. If you spot any mistakes, please let me know by opening an issue.
+I made the conceptual diagrams in this README to explain how the design works, and I have already checked their technical details against the code. If you spot any mistakes, please let me know by opening an issue.
 
 <p align="center">
   <img src="docs/images/onboard_start_screen.png" width="48%">
