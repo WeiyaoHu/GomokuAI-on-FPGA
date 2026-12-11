@@ -56,6 +56,8 @@
 
 ### 仿真波形（tb_NnTop）
 
+在集成之前对 NN 引擎做的仿真，时钟为 100 MHz。
+
 ![1 组测试用例](docs/images/sim_case1_wave.png)
 
 ![3 组测试用例](docs/images/sim_cases3_wave.png)

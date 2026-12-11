@@ -56,6 +56,8 @@ I also did the model training, INT8 quantization, golden model and bit-exact ver
 
 ### Simulation Waveforms (tb_NnTop)
 
+Simulation of the NN engine before integration, at 100 MHz.
+
 ![1 test case](docs/images/sim_case1_wave.png)
 
 ![3 test cases](docs/images/sim_cases3_wave.png)
